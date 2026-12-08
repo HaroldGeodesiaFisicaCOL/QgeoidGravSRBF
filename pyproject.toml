@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "QgeoidGravSRBF"
+version = "0.1.0"
+description = "Regional gravity field refinement with spherical radial basis functions"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "BSD-3-Clause"
+license-files = ["LICENSE.txt"]
+authors = [{name = "Harold Olarte"}, {name = "Carlos Rico"}]
+dependencies = [
+    "numpy", "pandas",
+    "geopandas", "matplotlib", "numba", "plotly", "psutil", "pygmt",
+    "pyproj", "rasterio", "scipy", "shapely", "tqdm", "xarray",
+    "beautifulsoup4", "gdown", "requests", "srtm", "urllib3",
+    "cupy-cuda12x[ctk]; (sys_platform == 'win32' or sys_platform == 'linux') and (platform_machine == 'AMD64' or platform_machine == 'x86_64')",
+]
+
+[project.optional-dependencies]
+modeling = [
+    "geopandas", "matplotlib", "numba", "plotly", "psutil", "pygmt",
+    "pyproj", "rasterio", "scipy", "shapely", "tqdm", "xarray",
+]
+downloads = ["beautifulsoup4", "gdown", "requests", "srtm", "urllib3"]
+cuda12 = ["cupy-cuda12x"]
+
+[tool.setuptools.packages.find]
+include = ["qgeoidgravsrbf*", "modules*"]
+namespaces = true
+
+[tool.setuptools]
+include-package-data = false

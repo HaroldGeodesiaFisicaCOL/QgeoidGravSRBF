@@ -1,0 +1,5 @@
+include AUTHORS.txt
+recursive-include docs *.md
+recursive-include docs/Imagenes *.png
+recursive-include docs/reference *.json
+include examples/collect_colorado_checkpoints.py

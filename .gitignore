@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+modules/Compute_module/1_Modelos/
+modules/Compute_module/2_Reuter_Grid/
+modules/Compute_module/5_Main/listado.txt
+modules/Compute_module/6_Resultados/
+modules/Compute_module/7_Visualizaciones/
+runs/
