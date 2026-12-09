@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "QgeoidGravSRBF"
-version = "0.1.0"
+version = "0.1.0rc1"
 description = "Regional gravity field refinement with spherical radial basis functions"
-readme = "README.md"
+readme = "docs/pypi.md"
 requires-python = ">=3.10"
 license = "BSD-3-Clause"
 license-files = ["LICENSE.txt"]
@@ -26,6 +26,11 @@ modeling = [
 ]
 downloads = ["beautifulsoup4", "gdown", "requests", "srtm", "urllib3"]
 cuda12 = ["cupy-cuda12x"]
+
+[project.urls]
+Source = "https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF"
+Documentation = "https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/index.md"
+Issues = "https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/issues"
 
 [tool.setuptools.packages.find]
 include = ["qgeoidgravsrbf*", "modules*"]
