@@ -4,8 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "QgeoidGravSRBF"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Regional gravity field refinement with spherical radial basis functions"
+keywords = ["geodesy", "gravity field", "quasigeoid", "SRBF", "geopotential"]
 readme = "docs/pypi.md"
 requires-python = ">=3.10"
 license = "BSD-3-Clause"

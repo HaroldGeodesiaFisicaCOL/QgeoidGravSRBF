@@ -1,5 +1,13 @@
 # Background models and harmonic synthesis
 
+The reference synthesis bands and the SRBF maximum degree are independent settings. The Colorado degree-720 run retained these reference bands.
+
+| Process | Global model | Topographic contribution |
+| --- | --- | --- |
+| Terrestrial Remove | XGM2019, degrees 0–719 | Earth2014, degrees 720–2159, plus ERTM2160 gravity disturbances |
+| Airborne Remove | XGM2019, degrees 0–719 | Earth2014, degrees 720–5480 |
+| Pixel Restore | XGM2019, degrees 0–719 | Earth2014, degrees 720–2159, plus ERTM2160 height anomaly |
+
 Functions in `qgeoidgravsrbf.models` prepare the inputs consumed by [the modeling workflow](workflow.md).
 
 | Function | Inputs and result |

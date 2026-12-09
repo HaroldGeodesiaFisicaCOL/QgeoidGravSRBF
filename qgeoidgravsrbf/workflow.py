@@ -33,14 +33,32 @@ def modelar_cuasigeoide(
         Each group accepts a residual table via `residual_path` or
         supplies raw-observation options for its Remove stage.
     compute : mapping
-        SRBF region, degree limits, resolution, cases and other options.
-        See the workflow reference for the exact keys.
+        Pass `freqs` for inclusive SRBF maximum degrees, `resol` for
+        pixel size in arc minutes, `lat_min`, `lat_max`, `lon_min`,
+        `lon_max` for geographic bounds in degrees, and `apertura` for
+        the Reuter buffer in degrees. See the workflow reference for
+        observation columns, spectral filters, and restoration options.
 
     Returns
     -------
     pathlib.Path
         Isolated run directory containing the effective configuration,
         residuals, rasters, and reports.
+
+    Raises
+    ------
+    FileNotFoundError
+        A required model, residual table, or GrafLab file is missing.
+    ValueError
+        A background model role is missing or unrecognized.
+    subprocess.CalledProcessError
+        The Compute pipeline exits unsuccessfully.
+
+    Notes
+    -----
+    Input residual gravity disturbances are in mGal. Use metres for
+    ellipsoidal heights. The final quasigeoid GeoTIFF represents the
+    gravimetric height anomaly in metres.
     """
     from modules.Compute_module.Ejecutar_Pipeline_SRBF import ejecutar_pipeline_srbf
     from modules.Remove_module.Aereal_processing.Main_Procesamiento_aereos import procesamiento_aereos

@@ -1,5 +1,7 @@
 # SRBF computation
 
+See the [mathematical method](../method.md) for the geographic and radial operators, the VCE normal system, the L-curve criterion, and height-anomaly restoration.
+
 Import stage functions from `qgeoidgravsrbf.compute`. Model geometry and units must be consistent across stages.
 
 | Function | Parameters and result |

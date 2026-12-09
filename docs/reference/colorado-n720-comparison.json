@@ -1,0 +1,208 @@
+{
+  "version": "0.1.0rc1",
+  "srbf_max_degree": 720,
+  "resolution_arcmin": 1,
+  "rtol": 1e-08,
+  "atol": 1e-10,
+  "scope": "Full regional evaluation at SRBF degree 720 using precomputed Colorado residuals and Restore expansions. The degree-2190 configuration is separate.",
+  "cases": {
+    "1VCE": {
+      "quasigeoid_min_m": -23.502766758851266,
+      "quasigeoid_max_m": -12.128506378256345,
+      "valid_pixels": 65341
+    },
+    "1VCE_LC": {
+      "quasigeoid_min_m": -23.471184110951693,
+      "quasigeoid_max_m": -12.179677953258514,
+      "valid_pixels": 65341
+    }
+  },
+  "artifacts": {
+    "1VCE/Potencial_Perturbador_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE/Potencial_Perturbador_STD_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE/Qgeoide_Gravimetrico_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE/Qgeoide_Gravimetrico_f720_uncorrected.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE/Std_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE_LC/Potencial_Perturbador_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE_LC/Potencial_Perturbador_STD_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE_LC/Qgeoide_Gravimetrico_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE_LC/Qgeoide_Gravimetrico_f720_uncorrected.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE_LC/Std_f720.tif": {
+      "shape": [
+        181,
+        361
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "1VCE/Restore_f720.txt": {
+      "shape": [
+        65341,
+        18
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "1VCE_LC/Restore_f720.txt": {
+      "shape": [
+        65341,
+        18
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/matriz_diseno_aero_f720.npy": {
+      "shape": [
+        30302,
+        549
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/matriz_diseno_f720.npy": {
+      "shape": [
+        57943,
+        549
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/LC_shared_ones/matriz_varianza_covarianza_ones_f720.npy": {
+      "shape": [
+        549,
+        549
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/VCE_shared_ones/matriz_varianza_covarianza_ones_f720.npy": {
+      "shape": [
+        549,
+        549
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/LC_shared_ones/parametros_optimizados_ones_f720.txt": {
+      "shape": [
+        549,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/VCE_shared_ones/parametros_estimados_ones_f720.txt": {
+      "shape": [
+        549,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/VCE_shared_ones/pesos_ones_f720.csv": {
+      "shape": [
+        10,
+        3
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/VCE_shared_ones/Normas_ones_f720.txt": {
+      "shape": [
+        10,
+        2
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/LC_shared_ones/errores_obs_ones_f720.txt": {
+      "shape": [
+        88245,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "COMMON/VCE_shared_ones/errores_obs_ones_f720.txt": {
+      "shape": [
+        88245,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    }
+  }
+}

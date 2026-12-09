@@ -1,5 +1,7 @@
 # Gravity observations
 
+See the [gravity reduction equations](../method.md#1-reduce-the-gravity-observations) for Somigliana normal gravity, continuation to the observation height, and the sign of the model corrections.
+
 ## `prepare_observations(source, destination, *, kind, value_column, latitude_column, height_column, normal_gravity_options=None)`
 
 Prepare a tab-separated working table. The input columns contain the value in mGal, geodetic latitude in decimal degrees, and ellipsoidal height in metres. The function returns the destination path and preserves the source file. Use `kind="gravity"` to subtract normal gravity at the observation height. Use `kind="gravity_disturbance"` to preserve the supplied table byte for byte. Required numerical values must be finite.

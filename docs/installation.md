@@ -1,6 +1,12 @@
 # Installation
 
-Install the project from a checkout with Python 3.10 or newer.
+Install the published release candidate with Python 3.10 or newer.
+
+```console
+python -m pip install QgeoidGravSRBF==0.1.0rc1
+```
+
+To install the version in a local checkout, run this command from the repository root.
 
 ```console
 python -m pip install .
@@ -24,4 +30,4 @@ python -m build
 python -m twine check dist/*
 ```
 
-Install the wheel in a clean environment and run `python -c "import qgeoidgravsrbf"` outside the checkout. The published package name is intended to be `QgeoidGravSRBF`. See the [Colorado tutorial](colorado.md) for regional data and model requirements.
+Install the wheel in a clean environment and run `python -c "import qgeoidgravsrbf"` outside the checkout. See the [Colorado tutorial](colorado.md) for regional data, model requirements, and validation results.

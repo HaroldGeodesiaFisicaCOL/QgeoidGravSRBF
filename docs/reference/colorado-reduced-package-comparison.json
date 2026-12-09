@@ -1,0 +1,181 @@
+{
+  "published_version": "0.1.0rc1",
+  "scope": "Reduced execution diagnostic using two disjoint subsets of the archived terrestrial residuals. The second subset exercises the airborne branch. The full Colorado regression is separate.",
+  "parameters": {
+    "freqs": [
+      2190
+    ],
+    "resol": 3,
+    "lat_min": 37.9,
+    "lat_max": 38.1,
+    "lon_min": -105.1,
+    "lon_max": -104.9,
+    "apertura": 0.1,
+    "synthesis_options": {
+      "nmax1": 10,
+      "nmax2": 10,
+      "nmax3": 20
+    },
+    "cases": [
+      "1VCE",
+      "1VCE_LC"
+    ],
+    "diagnostics": false
+  },
+  "observations_per_group": [
+    98,
+    97
+  ],
+  "artifacts": {
+    "6_Resultados/f2190/1VCE/Qgeoide_Gravimetrico_f2190.tif": {
+      "shape": [
+        4,
+        4
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "6_Resultados/f2190/1VCE/Potencial_Perturbador_f2190.tif": {
+      "shape": [
+        4,
+        4
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "6_Resultados/f2190/1VCE/Std_f2190.tif": {
+      "shape": [
+        4,
+        4
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "6_Resultados/f2190/1VCE_LC/Qgeoide_Gravimetrico_f2190.tif": {
+      "shape": [
+        4,
+        4
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "6_Resultados/f2190/1VCE_LC/Potencial_Perturbador_f2190.tif": {
+      "shape": [
+        4,
+        4
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "6_Resultados/f2190/1VCE_LC/Std_f2190.tif": {
+      "shape": [
+        4,
+        4
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true,
+      "same_georeferencing": true
+    },
+    "6_Resultados/f2190/COMMON/matriz_diseno_aero_f2190.npy": {
+      "shape": [
+        97,
+        19
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/matriz_diseno_f2190.npy": {
+      "shape": [
+        98,
+        19
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/LC_shared_ones/matriz_varianza_covarianza_ones_f2190.npy": {
+      "shape": [
+        19,
+        19
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/VCE_shared_ones/matriz_varianza_covarianza_ones_f2190.npy": {
+      "shape": [
+        19,
+        19
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/LC_shared_ones/parametros_optimizados_ones_f2190.txt": {
+      "shape": [
+        19,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/VCE_shared_ones/parametros_estimados_ones_f2190.txt": {
+      "shape": [
+        19,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/VCE_shared_ones/pesos_ones_f2190.csv": {
+      "shape": [
+        15,
+        3
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/VCE_shared_ones/Normas_ones_f2190.txt": {
+      "shape": [
+        15,
+        2
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/LC_shared_ones/errores_obs_ones_f2190.txt": {
+      "shape": [
+        195,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/COMMON/VCE_shared_ones/errores_obs_ones_f2190.txt": {
+      "shape": [
+        195,
+        1
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/1VCE/Restore_f2190.txt": {
+      "shape": [
+        16,
+        18
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    },
+    "6_Resultados/f2190/1VCE_LC/Restore_f2190.txt": {
+      "shape": [
+        16,
+        18
+      ],
+      "max_abs_difference": 0.0,
+      "within_tolerance": true
+    }
+  }
+}

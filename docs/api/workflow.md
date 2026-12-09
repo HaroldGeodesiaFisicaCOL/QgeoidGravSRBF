@@ -2,7 +2,17 @@
 
 ## `modelar_cuasigeoide(*, workspace, models, graflab_path, terrestrial, airborne, compute)`
 
-Fit a regional model and return the path to its isolated run directory. Each call uses a new directory beneath `workspace` for residuals, run configuration, matrices, reports and GeoTIFFs. The function currently accepts both terrestrial and airborne datasets. Each observation mapping may contain a prepared `residual_path` or [options for Remove](observations.md).
+Fit a regional gravimetric quasigeoid and return its run directory as a `pathlib.Path`. The function orchestrates Remove, Compute and Restore. Both observation groups are required. Each group can use raw observations or prepared residuals independently. See the [mathematical method](../method.md) for the equations behind these stages.
+
+| Argument | Contract |
+| --- | --- |
+| `workspace` | Writable parent directory. Each call creates a new run directory beneath it. |
+| `models` | Local model files. `srtm` and `egm96` are rasters in metres for pixel heights. `ggm` and `topography` are harmonic coefficient files and `ertm_height` is the ERTM height-anomaly raster in metres. Use optional `topography_low` to select a separate file for the lower topographic synthesis. |
+| `graflab_path` | Directory containing `GrafLab.m`. |
+| `terrestrial`, `airborne` | Each accepts `{"residual_path": path}` or [Remove-stage options](observations.md). The residual TSV must contain `Perturbaciones_residuales` in mGal, plus the coordinates and ellipsoidal height. |
+| `compute` | Mapping of regional bounds, SRBF degrees, resolution and adjustment options. |
+
+All geographic bounds and coordinate columns use decimal degrees. Ellipsoidal heights use metres. Choose consistent coordinate and height references for the observations and model grids before running the example.
 
 ```python
 from qgeoidgravsrbf import modelar_cuasigeoide
@@ -20,7 +30,7 @@ result = modelar_cuasigeoide(
     terrestrial={"residual_path": "data/terrestrial.tsv"},
     airborne={"residual_path": "data/airborne.tsv"},
     compute={
-        "freqs": [3600],
+        "freqs": [720],
         "resol": 1,
         "lat_min": 35.9916666667,
         "lat_max": 39.0083333333,
@@ -34,8 +44,10 @@ result = modelar_cuasigeoide(
         "aero_lon_col": "lon(deg)",
         "aero_alt_col": "h(m)",
         "cases": ["1VCE", "1VCE_LC"],
+        "diagnostics": False,
     },
 )
+print(result / "6_Resultados" / "f720")
 ```
 
 ### Compute options
@@ -56,9 +68,25 @@ result = modelar_cuasigeoide(
 | `qgeoid_crs_epsg` | Geographic CRS of the Compute GeoTIFFs. The pixel coordinates must already be in this CRS. Omitting the option preserves the original raster CRS settings |
 | `diagnostics` | Enable Compute-stage maps and parameter significance reports |
 | `tam_bloque`, `kernel_block`, `legacy` | Observation block size, synthesis block size and optional materialized pixel matrix |
+| `force_mode`, `force_steps` | Controls pipeline reuse. A fresh public API run starts in a new workspace. |
 
 The cases `1VCE` and `1VCE_LC` initialize variances with ones. `SigmasVCE` and `SigmasVCE_LC` use project variance initialization where project grouping is enabled. The `_LC` suffix adds L-curve regularization. Existing case names remain valid inputs, and new products use the VCE names.
 
 When the zero-degree correction is enabled, the workflow keeps the uncorrected height-anomaly raster beside the final product. The local map reads the final raster.
 
-For a raw terrestrial input, replace its residual mapping with options including `ruta_datos_iniciales`, the four column names, `observation_kind`, the three harmonic files, and `Ruta_ERTM2160`. For airborne input, use `input_file` and optionally specify filtering and distance subsampling. Preparation uses independent working copies of the raw tables.
+For a raw terrestrial input, replace its residual mapping with options including `ruta_datos_iniciales`, `col_lat`, `col_lon`, `col_h`, `col_valor`, `observation_kind`, the three harmonic files, and `Ruta_ERTM2160`. For airborne input, use `input_file` and optionally specify filtering and distance subsampling. Set `observation_kind="gravity"` for observed gravity or `"gravity_disturbance"` for a disturbance. Preparation uses independent working copies of the raw tables.
+
+### Results and interpretation
+
+| Relative output | Contents |
+| --- | --- |
+| `configuration.json` | Observation settings and effective pipeline arguments |
+| `6_Resultados/f720/COMMON/` | Shared design matrices, parameter estimates, variance histories, and covariance products |
+| `6_Resultados/f720/1VCE/Qgeoide_Gravimetrico_f720.tif` | Final gravimetric height anomaly in metres for VCE |
+| `6_Resultados/f720/1VCE_LC/Qgeoide_Gravimetrico_f720.tif` | Final gravimetric height anomaly in metres for VCE and L-curve regularization |
+| `Potencial_Perturbador_f720.tif` in each case directory | Residual disturbing potential in m²/s² |
+| `Std_f720.tif` in each case directory | Propagated height-anomaly standard deviation in metres |
+
+Replace `720` with the degree used in your run. The SRBF maximum degree sets the expansion bandwidth and affects the Reuter centre count. It is independent of the output pixel size and the harmonic synthesis bands of the reference models.
+
+Missing input files raise `FileNotFoundError`. Unknown model roles raise `ValueError`. If the Compute subprocess exits unsuccessfully, the caller receives `subprocess.CalledProcessError`. Inspect the failing stage's message and the run directory before using partial outputs.
