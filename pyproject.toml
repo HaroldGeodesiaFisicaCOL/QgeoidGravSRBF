@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "QgeoidGravSRBF"
-version = "0.1.0rc2"
+version = "0.1.0rc3"
 description = "Regional gravity field refinement with spherical radial basis functions"
 keywords = ["geodesy", "gravity field", "quasigeoid", "SRBF", "geopotential"]
 readme = "docs/pypi.md"
@@ -39,3 +39,10 @@ namespaces = true
 
 [tool.setuptools]
 include-package-data = false
+
+[tool.setuptools.package-data]
+"modules.Remove_module.Initial_observation" = [
+    "Colorado_gravity_data.txt",
+    "GRAVD_ms05_median_debiased_1hz.txt",
+    "Italy/Italy_*_data.txt",
+]

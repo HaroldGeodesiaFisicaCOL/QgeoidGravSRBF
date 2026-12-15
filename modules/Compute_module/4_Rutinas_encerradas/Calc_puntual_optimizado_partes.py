@@ -9,6 +9,7 @@ from tqdm import tqdm
 import os
 from numpy.lib.format import open_memmap
 from qgeoidgravsrbf import spectral_weights
+from qgeoidgravsrbf.design import _radial_terms
 
 # Parámetros geodésicos
 a = 6378137.0
@@ -71,8 +72,11 @@ def calcular_matriz_diseno_gpu(
     ruta_puntos, col_lat, col_lon, col_alt,
     ruta_malla, col_lat_malla, col_lon_malla,
     num_filas, para_pixeles, ruta_salida, filtro='None',
-    tam_bloque=2000
+    tam_bloque=2000, *, functional=None
 ):
+    """Write a GPU design matrix. Explicit functional overrides para_pixeles."""
+    if functional is None:
+        functional = "gravity_disturbance" if para_pixeles == 0 else "T"
     t0 = time.time()
     print(f"[INFO] Inicio: {datetime.now().strftime('%H:%M:%S')}", flush=True)
     print(f"[INFO] Leyendo informaciones: {datetime.now().strftime('%H:%M:%S')}", flush=True)
@@ -90,8 +94,7 @@ def calcular_matriz_diseno_gpu(
 
     # Constantes precalculadas
     n = cp.arange(num_filas + 1, dtype=cp.float64)
-    base = (2*n + 1)*(n+1) if para_pixeles == 0 else (2*n + 1)
-    coefs_gpu = base * Filtro(filtro, num_filas + 1)
+    offset, coefs_gpu = _radial_terms(n, Filtro(filtro, num_filas + 1), functional)
 
     # Precálculo c1 y c2
     k = np.arange(num_filas + 1)
@@ -108,6 +111,7 @@ def calcular_matriz_diseno_gpu(
     n_malla = len(lat_m)
 
     # Asegurar extensión .npy
+    ruta_salida = os.fspath(ruta_salida)
     if not ruta_salida.lower().endswith('.npy'):
         ruta_salida += '.npy'
 
@@ -124,10 +128,7 @@ def calcular_matriz_diseno_gpu(
 
         R1_b = calcular_radio_gpu(lat_b, alt_b)
 
-        if para_pixeles == 0:
-            R_norm_b = cp.exp((n[None, :] + 1)*log_a - (n[None, :] + 2)*cp.log(R1_b[:, None])) * coefs_gpu[None, :]
-        else:
-            R_norm_b = cp.exp((n[None, :] + 1)*log_a - (n[None, :] + 1)*cp.log(R1_b[:, None])) * coefs_gpu[None, :]
+        R_norm_b = cp.exp((n[None, :] + 1)*log_a - (n[None, :] + offset)*cp.log(R1_b[:, None])) * coefs_gpu[None, :]
 
         X_b = calcular_cos_theta_gpu(lat_b, lon_b, lat_m_gpu, lon_m_gpu)
 
@@ -173,6 +174,7 @@ if __name__ == '__main__':
     parser.add_argument('ruta_salida')
     parser.add_argument('filtro')
     parser.add_argument('--tam_bloque', type=int, default=2000, help='Tamaño del bloque de observaciones para GPU')
+    parser.add_argument('--functional', choices=['T', 'gravity_disturbance', 'Trr', 'Trrr'])
     args = parser.parse_args()
 
     calcular_matriz_diseno_gpu(
@@ -187,5 +189,5 @@ if __name__ == '__main__':
         args.para_pixeles,
         args.ruta_salida,
         args.filtro,
-        args.tam_bloque
+        args.tam_bloque, functional=args.functional
     )
