@@ -60,6 +60,8 @@ $$
 
 Rows follow the order of the relevant observation or pixel table, and columns follow the Reuter centres. The gravity weights $B^{(g)}_n$ can differ between observation groups. The [kernel reference](api/kernels.md) documents the weights, including the finite expansion used for Abel–Poisson and the Colorado CuP convention.
 
+For $T_{rr}$ and $T_{rrr}$, multiply each degree of the potential series by $(n+1)(n+2)/r_i^2$ and $-(n+1)(n+2)(n+3)/r_i^3$, respectively. See the [derivation and numerical checks](api/design_matrix.md). These additional matrices are available independently of the two-group adjustment below.
+
 ## 3. Estimate the coefficients
 
 For group $g$, use design matrix $A_g$, observation vector $y_g$, and variance component $s_g^2$. Let $\mu$ be the coefficient prior and $s_\mu^2$ its variance component. The normal system in VCE is

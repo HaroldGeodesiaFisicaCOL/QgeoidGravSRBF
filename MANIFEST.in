@@ -6,3 +6,4 @@ include examples/collect_colorado_checkpoints.py
 include examples/compare_colorado_install.py
 include examples/README.md
 include examples/run_colorado_model.py
+include examples/document_datasets.py

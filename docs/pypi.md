@@ -16,7 +16,38 @@ QgeoidGravSRBF fits terrestrial and airborne gravity disturbances on a regional 
 python -m pip install --pre QgeoidGravSRBF
 ```
 
-The package requires Python 3.10 or later. The full workflow uses system GMT, MATLAB with GrafLab, and a compatible NVIDIA GPU and driver. Gravity observations and background models are supplied separately. The [installation guide](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/installation.md) covers the external dependencies.
+The package requires Python 3.10 or later. The full workflow uses system GMT, MATLAB with GrafLab, external background models and a compatible NVIDIA GPU and driver. See the [installation guide](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/installation.md).
+
+## Explore Italian observations offline
+
+Build [radial design matrices](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/api/design_matrix.md) for potential, gravity disturbances, `Trr` and `Trrr`. The Italian GOCE example uses `Trr`. Explore [Italian samples](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/datasets/italy.md) and [Colorado samples](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/datasets/colorado.md) with coverage maps and histograms.
+
+Access six [Italy datasets](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/italy.md) through `Data.Italy`. The terrestrial and airborne tables already contain gravity disturbances in mGal.
+
+```python
+import pandas as pd
+from qgeoidgravsrbf import Data
+
+ground = pd.read_csv(Data.Italy.terrestrial, sep="\t")
+flight = pd.read_csv(Data.Italy.airborne, sep="\t")
+print(ground.head(), flight.head())
+```
+
+## Explore Colorado gravity offline
+
+The package includes 58,138 terrestrial and 283,716 airborne observations from the [NOAA NGS Colorado experiment](https://www.ngs.noaa.gov/GEOID/research/co-cm-experiment/). Reading the tables requires no modeling software.
+
+```python
+import pandas as pd
+import qgeoidgravsrbf as QgeoidGravSRBF
+
+colorado = QgeoidGravSRBF.Data.Colorado
+ground = pd.read_csv(colorado.terrestrial, sep="\t")
+flight = pd.read_csv(colorado.airborne, sep="\t")
+print(ground["gravity_mGal"].describe(), flight["g(mGal)"].describe())
+```
+
+These are observed gravity values in mGal. Use [the Colorado tutorial](https://github.com/HaroldGeodesiaFisicaCOL/QgeoidGravSRBF/blob/HEAD/docs/colorado.md) to run Remove before fitting the model.
 
 ## Run a regional model
 

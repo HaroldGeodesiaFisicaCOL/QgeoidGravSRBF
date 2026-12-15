@@ -1,5 +1,40 @@
 # Colorado example
 
+[View Colorado sample records, coverage maps and histograms](datasets/colorado.md).
+
+## Bundled observations
+
+Starting with 0.1.0rc3, both input tables ship with the package. The paths point to the same TSV inputs used by the repository's main script. Accessing a path does not load the table into memory. Treat the installed files as read-only.
+
+```python
+from qgeoidgravsrbf import Data
+import pandas as pd
+
+for path in (Data.Colorado.terrestrial, Data.Colorado.airborne):
+    print(pd.read_csv(path, sep="\t", nrows=3))
+
+terrestrial, airborne = Data.Colorado.observation_options()
+```
+
+| Table | Rows | Latitude, longitude (degrees) | Ellipsoidal height (m) | Observed gravity (mGal) |
+| --- | ---: | --- | --- | --- |
+| Ground | 58,138 | `latitude_deg`, `longitude_deg` | `h` | `gravity_mGal` |
+| GRAV-D MS05, 1 Hz | 283,716 | `lat(deg)`, `lon(deg)` | `h(m)` | `g(mGal)` |
+
+Source and research context: [NOAA National Geodetic Survey, Colorado 1 cm Geoid Experiment](https://www.ngs.noaa.gov/GEOID/research/co-cm-experiment/). The project tables use the column layout shown above. In particular, use the ground column `h` instead of `height_m`.
+
+Each call returns independent [Remove settings](api/observations.md) with `observation_kind="gravity"`, airborne filtering by block and line, and 1,000 m subsampling. Remove subtracts normal gravity once. Do not pass these inputs as `residual_path`.
+
+To run the [workflow](api/workflow.md) from observed gravity, supply a root with the external model files and GrafLab in the example directory layout. The example adds the model paths to both dictionaries. Ground processing also needs `dV_ELL_Earth2014_plusGRS80.gfc` and `Perturbaciones_Gravedad_ERTM_2160.tif` alongside the corresponding airborne coefficients and height-anomaly grid.
+
+```console
+python examples/run_colorado_model.py . runs/colorado --degree 720 --bundled
+```
+
+Omit `--bundled` to reuse prepared residuals. The published degree-720 comparison below used prepared inputs.
+
+## Reference maps and checkpoints
+
 ![Colorado quasigeoid](Imagenes/QgeoidCOLO2026.png)
 ![Colorado quasigeoid standard deviation](Imagenes/QgeoidCOLO2026_STD.png)
 

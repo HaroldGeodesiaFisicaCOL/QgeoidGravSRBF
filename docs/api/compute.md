@@ -13,6 +13,8 @@ Import stage functions from `qgeoidgravsrbf.compute`. Model geometry and units m
 
 ## Evaluate the design matrix
 
+See [radial design matrices](design_matrix.md) for the NumPy API and the CUDA `functional` keyword, including `Trr` and `Trrr`.
+
 For a perturbation-of-gravity observation, set `para_pixeles=0`. For potential evaluation, set it to `1`. Rows follow the source TSV order and columns follow the centre TSV order. The maximum degree is inclusive. The observation fit uses disturbances converted from mGal to m/s², and the pixel potential is in m²/s².
 
 ```python
